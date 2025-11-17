@@ -1318,6 +1318,7 @@ export namespace SessionPrompt {
 
               case "text-delta":
                 if (currentText) {
+                  console.log("LLM STREAMING OUTPUT:", value.text)
                   currentText.text += value.text
                   if (value.providerMetadata) currentText.metadata = value.providerMetadata
                   if (currentText.text)
