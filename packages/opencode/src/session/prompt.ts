@@ -385,6 +385,7 @@ export namespace SessionPrompt {
               {
                 async transformParams(args) {
                   if (args.type === "stream") {
+                    console.log("LLM INPUT:", JSON.stringify(args.params, null, 2))
                     // @ts-expect-error
                     args.params.prompt = ProviderTransform.message(args.params.prompt, model.providerID, model.modelID)
                   }
@@ -1261,6 +1262,8 @@ export namespace SessionPrompt {
                 break
 
               case "finish-step":
+                console.log("LLM OUTPUT:", JSON.stringify(value, null, 2))
+                console.log("RAW LLM RESPONSE:", value.providerMetadata)
                 const usage = Session.getUsage({
                   model: input.model,
                   usage: value.usage,
@@ -1354,6 +1357,8 @@ export namespace SessionPrompt {
           log.error("process", {
             error: e,
           })
+          console.log("LLM ERROR:", JSON.stringify(e, null, 2))
+          console.log("RAW LLM ERROR:", e)
           const error = MessageV2.fromError(e, { providerID: input.providerID })
           if (retries.count < retries.max && MessageV2.APIError.isInstance(error) && error.data.isRetryable) {
             shouldRetry = true
